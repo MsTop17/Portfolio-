@@ -660,6 +660,7 @@
 
 @media (max-width: 767px) {
   .hero-section {
+    font-size: clamp(12px, 20vw, 140px);
     height: 50vh;
     height: 50svh;
     min-height: 50vh;
@@ -682,58 +683,62 @@
     margin: auto;
   }
 
+  .four-stage {
+    --card-w: calc(var(--u) * 112);
+  }
+
   .split-section {
-    padding: 48px 16px;
+    padding: 24px 12px;
   }
 
   .split-section .split-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
 
   .split-section .split-panel {
-    padding: 10px;
-    gap: 12px;
+    padding: 8px;
+    gap: 8px;
   }
 
   .split-section .split-book-layout {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 8px;
   }
 
   .split-section .framed-card {
     width: 100%;
-    max-width: 132px;
+    max-width: 96px;
     margin: 0 auto;
   }
 
   .split-section .section-kicker {
-    font-size: 10px;
-    letter-spacing: 0.08em;
+    font-size: 9px;
+    letter-spacing: 0.06em;
   }
 
   .split-section .split-title {
-    margin: 4px 0 8px;
-    font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+    margin: 4px 0 6px;
+    font-size: clamp(0.95rem, 4vw, 1.2rem);
   }
 
   .split-section .split-title--photographer {
-    font-size: clamp(1rem, 4vw, 1.2rem);
+    font-size: clamp(0.85rem, 3.6vw, 1.05rem);
   }
 
   .split-section .split-copy {
-    margin-bottom: 10px;
-    font-size: 0.75rem;
-    line-height: 1.4;
+    margin-bottom: 8px;
+    font-size: 0.7rem;
+    line-height: 1.35;
     overflow-wrap: anywhere;
   }
 
   .split-section .btn {
     width: 100%;
-    min-height: 32px;
-    padding: 8px 4px;
-    font-size: 0.65rem;
-    letter-spacing: 0.04em;
+    min-height: 28px;
+    padding: 6px 4px;
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
     text-align: center;
     white-space: normal;
   }
