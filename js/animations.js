@@ -10,8 +10,10 @@ window.PORTFOLIO_ANIMATIONS = (function () {
   "use strict";
 
   function scaleFactor() {
-    const canvasWidth = window.innerWidth < 900 ? 390 : 1440;
-    return window.innerWidth / canvasWidth;
+    if (window.innerWidth < 900) {
+      return Math.max(0.75, Math.min(1, window.innerWidth / 390));
+    }
+    return window.innerWidth / 1440;
   }
 
   function scalePx(value) {

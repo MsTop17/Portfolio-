@@ -183,15 +183,18 @@
 
 .hero-line {
   display: block;
+  width: max-content;
+  max-width: 100%;
   overflow: hidden;
   line-height: 0.88;
+  white-space: nowrap;
 }
 
 .hero-letter {
   display: inline-block;
   font-family: var(--font-hero);
   font-style: italic;
-  font-size: max(12px, calc(var(--u) * 280));
+  font-size: max(12px, min(calc(var(--u) * 280), 20vw));
   font-weight: 700;
   letter-spacing: calc(var(--u) * -2.8);
   text-transform: none;
@@ -656,6 +659,10 @@
     top: calc(var(--header-height) + var(--u) * 18);
     left: calc(var(--u) * 16);
     right: calc(var(--u) * 16);
+  }
+
+  .hero-letter {
+    font-size: 14vw;
   }
 
   .hero-portrait-wrap {

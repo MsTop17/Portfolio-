@@ -84,6 +84,12 @@
 
 @media (max-width: 899px) {
   :root {
+    --u: 1px;
+  }
+}
+
+@media (max-width: 389px) {
+  :root {
     --u: calc(100vw / 390);
   }
 }
