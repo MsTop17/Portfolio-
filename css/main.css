@@ -659,12 +659,87 @@
 }
 
 @media (max-width: 767px) {
+  .hero-section {
+    height: 50vh;
+    height: 50svh;
+    min-height: 50vh;
+    min-height: 50svh;
+  }
+
+  .hero-name {
+    top: calc(25svh - 0.555em);
+  }
+
+  .four-section {
+    display: flex;
+    min-height: 50vh;
+    min-height: 50svh;
+    align-items: center;
+  }
+
+  .four-sticky {
+    width: 100%;
+    margin: auto;
+  }
+
   .split-section {
     padding: 48px 16px;
   }
 
+  .split-section .split-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .split-section .split-panel {
-    padding: 16px;
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .split-section .split-book-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .split-section .framed-card {
+    width: 100%;
+    max-width: 132px;
+    margin: 0 auto;
+  }
+
+  .split-section .section-kicker {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .split-section .split-title {
+    margin: 4px 0 8px;
+    font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+  }
+
+  .split-section .split-title--photographer {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+
+  .split-section .split-copy {
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .split-section .btn {
+    width: 100%;
+    min-height: 32px;
+    padding: 8px 4px;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .split-section .split-copy a {
+    overflow-wrap: anywhere;
   }
 
   .overlay-panel {
