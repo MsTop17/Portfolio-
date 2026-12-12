@@ -43,23 +43,8 @@
       portraitEl.height = data.hero.height;
     }
 
-    const nameContainer = document.getElementById("hero-name-bg");
-    if (nameContainer) {
-      nameContainer.setAttribute("aria-label", data.identity.name);
-      const lines = [data.identity.heroLine1, data.identity.heroLine2].filter(Boolean);
-      nameContainer.innerHTML = lines
-        .map((line) => {
-          const letters = Array.from(line)
-            .map((ch) =>
-              ch === " "
-                ? '<span class="hero-letter">&nbsp;</span>'
-                : `<span class="hero-letter" aria-hidden="true">${ch}</span>`
-            )
-            .join("");
-          return `<span class="hero-line">${letters}</span>`;
-        })
-        .join("");
-    }
+    const nameContainer = document.getElementById("hero-name");
+    if (nameContainer) nameContainer.setAttribute("aria-label", data.identity.name);
   }
 
   function getRandomGalleryFour() {

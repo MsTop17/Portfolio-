@@ -141,22 +141,22 @@ window.PORTFOLIO_ANIMATIONS = (function () {
   function initHero(heroSection) {
     if (!heroSection) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const letterSpans = heroSection.querySelectorAll(".hero-letter");
-    const portrait = heroSection.querySelector(".hero-portrait-wrap");
+    const nameParts = heroSection.querySelectorAll(".hero-name-part");
+    const portrait = heroSection.querySelector(".hero-portrait");
 
     if (reducedMotion) {
-      letterSpans.forEach((el) => {
+      nameParts.forEach((el) => {
         el.style.opacity = "1";
         el.style.transform = "none";
       });
       if (portrait) {
         portrait.style.opacity = "1";
-        portrait.style.transform = "none";
+        portrait.style.scale = "1";
       }
       return;
     }
 
-    letterSpans.forEach((el, idx) => {
+    nameParts.forEach((el, idx) => {
       el.style.transitionDelay = `${idx * HERO_CONFIG.letterStaggerMs}ms`;
     });
 
