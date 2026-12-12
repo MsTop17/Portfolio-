@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Tanishka</title>
+  <meta name="description" content="Full self-portrait gallery catalogue of Tanishka.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='32'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body class="gallery-page">
+  <a class="skip-link" href="#gallery-content">Skip to gallery</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <img id="header-avatar" class="brand-avatar" src="assets/images/header/header.jpg" alt="Tanishka Anwekar portrait thumbnail" width="320" height="320">
+        <span id="header-name" class="brand-name">HOME</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+          <li><a class="nav-link" href="index.html#about">About Me</a></li>
+          <li><a class="nav-link" href="index.html#measurements">Measurements</a></li>
+          <li><a class="nav-link" href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a class="nav-link" href="index.html#book">Book</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+    <a class="nav-link" href="index.html#contact">Contact</a>
+    <a class="nav-link" href="index.html#about">About Me</a>
+    <a class="nav-link" href="index.html#measurements">Measurements</a>
+    <a class="nav-link" href="gallery.html" aria-current="page">Gallery</a>
+    <a class="nav-link" href="index.html#book">Book</a>
+  </nav>
+
+  <main id="gallery-content" class="gallery-main">
+    <div class="gallery-top">
+      <div>
+        <span class="gallery-kicker">SELF-PORTRAIT CATALOGUE</span>
+        <h1 class="gallery-heading">GALLERY</h1>
+      </div>
+      <div id="gallery-filters" class="gallery-filters" role="group" aria-label="Filter gallery by category"></div>
+    </div>
+
+    <div id="masonry-grid" class="masonry-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-text">(c) Tanishka. All rights reserved.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/gallery-manifest.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

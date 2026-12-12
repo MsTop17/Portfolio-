@@ -1,0 +1,89 @@
+/* ============================================================================
+ * DESIGN TOKENS & SELF-HOSTED FONTS
+ * ============================================================================ */
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../assets/fonts/oswald-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../assets/fonts/oswald-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../assets/fonts/playfair-700-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --u: calc(100vw / 1440);
+
+  /* Palette: Pure Black & White only */
+  --color-black: #000000;
+  --color-charcoal: #000000;
+  --color-graphite: #000000;
+  --color-grey-mid: #000000;
+  --color-grey-light: #ffffff;
+  --color-border-dark: #ffffff;
+  --color-border-light: #000000;
+  --color-surface-light: #ffffff;
+  --color-white: #ffffff;
+
+  /* Background overlay darkness (72% black scrim for WCAG AA contrast) */
+  --bg-scrim: rgba(0, 0, 0, 0.72);
+
+  /* Global photo filter: change to `none` to display photos in full colour */
+  --photo-filter: grayscale(100%) contrast(1.05);
+
+  /* Typography */
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-hero: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --header-height: calc(var(--u) * 60);
+  --container-max: 1320px;
+  --radius-sharp: 2px;
+  --radius-tile: 14px;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --u: calc(100vw / 390);
+  }
+}

@@ -1,0 +1,124 @@
+/* ============================================================================
+ * GALLERY PAGE STYLES (White background, Pinterest masonry, rounded tiles)
+ * ============================================================================ */
+
+body.gallery-page {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+body.gallery-page :focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+.gallery-main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + 28px) 18px 64px;
+}
+
+.gallery-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border-light);
+  margin-bottom: 32px;
+}
+
+.gallery-heading {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.gallery-kicker {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-grey-mid);
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-pill {
+  padding: 8px 18px;
+  border: 1px solid var(--color-black);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  background: var(--color-white);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-pill:hover,
+.filter-pill.is-active {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Pinterest-style masonry in left-to-right serial row order (natural ratios, zero cropping) */
+.masonry-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.masonry-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.masonry-tile {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: none;
+  overflow: hidden;
+}
+
+.masonry-tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: none;
+}
+
+body.gallery-page .site-footer {
+  background: var(--color-black);
+  color: var(--color-grey-light);
+}
+
+@media (max-width: 760px) {
+  .gallery-main {
+    padding: calc(var(--header-height) + 28px) 14px 56px;
+  }
+
+  .masonry-grid,
+  .masonry-col {
+    gap: 14px;
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanishka</title>
+  <meta name="description" content="Self-portrait model portfolio of Tanishka — editorial, commercial, and lookbook work.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='32'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Fixed non-moving background photo + dark overlay -->
+  <div class="fixed-bg" aria-hidden="true">
+    <img id="fixed-bg-img" src="assets/images/background/bg.jpg" alt="" width="1600" height="1000">
+  </div>
+  <div class="fixed-bg-scrim" aria-hidden="true"></div>
+
+  <!-- Slim horizontal black header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <img id="header-avatar" class="brand-avatar" src="assets/images/header/header.jpg" alt="Tanishka Anwekar portrait thumbnail" width="320" height="320">
+        <span id="header-name" class="brand-name">HOME</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-link" data-overlay="contact" aria-expanded="false">Contact</button></li>
+          <li><button type="button" class="nav-link" data-overlay="about" aria-expanded="false">About Me</button></li>
+          <li><button type="button" class="nav-link" data-overlay="measurements" aria-expanded="false">Measurements</button></li>
+          <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav-link booking-form-link" href="https://forms.gle/M2TdCw6z4NRjNxEXA">Book</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile navigation drawer -->
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+    <button type="button" class="nav-link" data-overlay="contact">Contact</button>
+    <button type="button" class="nav-link" data-overlay="about">About Me</button>
+    <button type="button" class="nav-link" data-overlay="measurements">Measurements</button>
+    <a class="nav-link" href="gallery.html">Gallery</a>
+    <a class="nav-link booking-form-link" href="https://forms.gle/M2TdCw6z4NRjNxEXA">Book</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section: Huge black name BEHIND cut-out portrait -->
+    <section id="hero-section" class="hero-section" aria-label="Introduction">
+      <p id="hero-tagline" class="hero-tagline">SELF-PORTRAIT PORTFOLIO · EDITORIAL &amp; COMMERCIAL</p>
+
+      <div class="hero-stage">
+        <h1 id="hero-name-bg" class="hero-name-bg" aria-label="Tanishka Anwekar"></h1>
+        <div class="hero-portrait-wrap">
+          <img id="hero-portrait" class="hero-portrait" src="assets/images/hero/hero.png" alt="Tanishka Anwekar cut-out editorial self-portrait" width="900" height="1200" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- Four-Image Scroll Section: scroll-driven only, NO arrows/buttons/dots -->
+    <section id="four-section" class="four-section" aria-label="Featured self-portraits">
+      <div class="four-sticky">
+        <div class="four-header">
+          <span class="section-kicker">SELECTED SELF-PORTRAITS</span>
+          <span class="section-kicker">SCROLL TO EXPLORE</span>
+        </div>
+        <div id="four-stage" class="four-stage"></div>
+      </div>
+    </section>
+
+    <!-- Split Section: LEFT = Book card, RIGHT = Gallery teaser -->
+    <section class="split-section" aria-label="Booking and full gallery">
+      <div class="split-grid">
+        <article class="split-panel">
+          <div class="split-book-layout">
+            <div class="framed-card">
+              <img id="split-book-img" src="assets/images/sections/book.jpg" alt="Tanishka Anwekar booking card portrait" width="800" height="1000" loading="lazy">
+            </div>
+            <div>
+              <span id="split-book-eyebrow" class="section-kicker">DIRECT INQUIRIES</span>
+              <h2 id="split-book-title" class="split-title">BOOK</h2>
+              <p id="split-book-copy" class="split-copy"></p>
+              <a id="split-book-btn" class="btn btn-primary" href="https://forms.gle/M2TdCw6z4NRjNxEXA">OPEN BOOKING FORM</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="split-panel">
+          <div class="split-book-layout">
+            <div class="framed-card">
+              <img id="split-photographer-img" src="assets/images/gallery/g20.jpg" alt="Photographer portrait" width="800" height="1000" loading="lazy">
+            </div>
+            <div>
+              <span id="split-photographer-eyebrow" class="section-kicker">CREDIT &amp; INQUIRIES</span>
+              <h2 id="split-photographer-title" class="split-title split-title--photographer">THE PHOTOGRAPHER</h2>
+              <p class="split-copy">
+                Email: <a id="split-photographer-email" href="mailto:anwekar.janhavi2019@gmail.com">anwekar.janhavi2019@gmail.com</a>
+              </p>
+              <a id="split-photographer-btn" class="btn btn-outline" href="mailto:anwekar.janhavi2019@gmail.com">EMAIL PHOTOGRAPHER</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="split-panel split-contact-panel">
+          <div>
+            <span class="section-kicker">GET IN TOUCH</span>
+            <h2 class="split-title">CONTACT US</h2>
+            <p class="split-copy">
+              <a href="mailto:anwekar.janhavi2019@gmail.com">anwekar.janhavi2019@gmail.com</a><br>
+              <a href="mailto:anwekar.tanu2019@gmail.com">anwekar.tanu2019@gmail.com</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="split-panel split-gallery-panel">
+          <div>
+            <span id="split-gallery-eyebrow" class="section-kicker">FULL CATALOGUE</span>
+            <h2 id="split-gallery-title" class="split-title">GALLERY</h2>
+            <p id="split-gallery-copy" class="split-copy"></p>
+            <a id="split-gallery-btn" class="btn btn-outline" href="gallery.html">VIEW FULL CATALOGUE</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-text">(c) Tanishka. All rights reserved.</p>
+  </footer>
+
+  <!-- Accessible Overlay Panel (About Me, Measurements, Contact, Book) -->
+  <div id="overlay-backdrop" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
+    <div id="overlay-panel" class="overlay-panel">
+      <button type="button" id="overlay-close" class="overlay-close" aria-label="Close panel">&times;</button>
+      <div id="overlay-content"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/gallery-manifest.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/overlays.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
