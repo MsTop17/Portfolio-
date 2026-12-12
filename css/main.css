@@ -684,6 +684,31 @@
   }
 }
 
+@media (max-width: 768px) {
+  .hero-section {
+    height: 70vh;
+    height: 70svh;
+    min-height: 70vh;
+    min-height: 70svh;
+  }
+
+  .hero-stage {
+    flex: 1;
+    min-height: 0;
+    padding: 0 calc(var(--u) * 24);
+  }
+
+  .hero-letter {
+    font-size: 18vw;
+  }
+
+  .hero-portrait-wrap {
+    width: 75%;
+    height: 65%;
+    margin-left: -37.5%;
+  }
+}
+
 @media (max-width: 767px) {
   .split-section {
     padding: 48px 16px;
