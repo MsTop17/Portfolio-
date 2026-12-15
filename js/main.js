@@ -95,28 +95,6 @@
     stage.innerHTML = `<div id="four-ring-track" class="four-ring-track">${cardsHtml.join("")}</div>`;
   }
 
-  function populateGalleryPreview() {
-    const grid = document.getElementById("four-gallery-grid");
-    if (!grid) return;
-
-    const items = (window.GALLERY_MANIFEST && window.GALLERY_MANIFEST.length)
-      ? window.GALLERY_MANIFEST
-      : (data.gallery && data.gallery.items ? data.gallery.items : []);
-
-    items.slice(0, 4).forEach((item) => {
-      const tile = document.createElement("span");
-      tile.className = "four-gallery-tile";
-      const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = "";
-      img.width = item.width || 800;
-      img.height = item.height || 1000;
-      img.loading = "lazy";
-      tile.appendChild(img);
-      grid.appendChild(tile);
-    });
-  }
-
   function populateSplit() {
     const s = data.split;
     const bookImg = document.getElementById("split-book-img");
@@ -201,7 +179,7 @@
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) return;
 
-    const targets = document.querySelectorAll(".split-panel, .four-gallery-tile");
+    const targets = document.querySelectorAll(".split-panel");
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -221,7 +199,6 @@
     populateMetaAndChrome();
     populateHero();
     populateFourImages();
-    populateGalleryPreview();
     populateSplit();
     initMobileMenu();
     initScrollReveals();
