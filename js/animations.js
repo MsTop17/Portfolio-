@@ -239,6 +239,7 @@ window.PORTFOLIO_ANIMATIONS = (function () {
     let rot = 0;
     let target = 0;
     let dragging = false;
+    let didDrag = false;
     let hovering = false;
     let visible = true;
     let startX = 0;
@@ -287,21 +288,35 @@ window.PORTFOLIO_ANIMATIONS = (function () {
 
     stage.addEventListener("pointerdown", (e) => {
       dragging = true;
+      didDrag = false;
       startX = e.clientX;
       startTarget = target;
       stage.classList.add("is-dragging");
-      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     });
 
     stage.addEventListener("pointermove", (e) => {
       if (!dragging) return;
+      if (Math.abs(e.clientX - startX) > 6) {
+        didDrag = true;
+      }
       target = startTarget + (e.clientX - startX) * RING_CONFIG.DRAG;
     });
 
-    function endDrag() {
+    function endDrag(e) {
+      const wasClick = dragging && !didDrag;
       dragging = false;
       stage.classList.remove("is-dragging");
+      if (wasClick && e && e.type === "pointerup") {
+        window.location.href = stage.getAttribute("href") || "gallery.html";
+      }
     }
+
+    stage.addEventListener("click", (e) => {
+      if (didDrag && e.detail > 0) {
+        e.preventDefault();
+      }
+      didDrag = false;
+    });
 
     stage.addEventListener("pointerup", endDrag);
     stage.addEventListener("pointercancel", endDrag);
