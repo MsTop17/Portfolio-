@@ -193,8 +193,10 @@ window.PORTFOLIO_OVERLAYS = (function () {
     if (!data) return;
 
     if (key === "book") {
-      content.innerHTML = renderBookingView(data);
-      bindBookingForm(data);
+      if (data.booking && data.booking.formUrl) {
+        window.location.href = data.booking.formUrl;
+      }
+      return;
     } else if (data.sections[key]) {
       content.innerHTML = renderSectionView(data.sections[key]);
     } else {

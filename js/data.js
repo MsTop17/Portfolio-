@@ -102,7 +102,7 @@ window.PORTFOLIO_DATA = {
     photographerAlt: "Janhavi Anwekar photographer portrait",
     photographerEyebrow: "CREDIT & INQUIRIES",
     photographerTitle: "THE PHOTOGRAPHER",
-    photographerEmail: "anwekar.janhavi2019@gmail.com"
+    photographerEmail: "tanujanu20@gmail.com"
   },
 
   /* ---- OVERLAY SECTION VIEWS (About Me, Measurements, Contact) ---- */
@@ -145,8 +145,8 @@ window.PORTFOLIO_DATA = {
       rows: [
         {
           label: "EMAIL",
-          value: "tanishka.anwekar2026@gmail.com",
-          href: "mailto:tanishka.anwekar2026@gmail.com"
+          value: "tanujanu20@gmail.com",
+          href: "mailto:tanujanu20@gmail.com"
         },
         {
           label: "INSTAGRAM",
@@ -161,8 +161,8 @@ window.PORTFOLIO_DATA = {
 
   /* ---- BOOKING FORM ---- */
   booking: {
-    formUrl: "https://forms.gle/M2TdCw6z4NRjNxEXA",
-    recipientEmail: "tanishka.anwekar2026@gmail.com",
+    formUrl: "https://forms.gle/k61Dykw2KKWE3Z4J6",
+    recipientEmail: "tanujanu20@gmail.com",
     shootTypes: ["Editorial", "Commercial", "Lookbook", "Campaign", "Other"],
     confirmationMessage: "Thank you — your email client has been opened with your booking request. I will respond within 24–48 hours."
   },

@@ -107,44 +107,6 @@ body.gallery-page :focus-visible {
   filter: none;
 }
 
-.gallery-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 220;
-  display: grid;
-  place-items: center;
-  padding: 48px 24px 24px;
-  background: rgba(0, 0, 0, 0.96);
-}
-
-.gallery-lightbox[hidden] {
-  display: none;
-}
-
-.gallery-lightbox img {
-  width: auto;
-  max-width: 94vw;
-  height: auto;
-  max-height: 88vh;
-  object-fit: contain;
-  filter: none;
-}
-
-.gallery-lightbox-close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  width: 44px;
-  height: 44px;
-  color: var(--color-white);
-  font-size: 2rem;
-  line-height: 1;
-}
-
-body.gallery-page .gallery-lightbox-close:focus-visible {
-  outline: 2px solid var(--color-white);
-}
-
 body.gallery-page .site-footer {
   background: var(--color-black);
   color: var(--color-grey-light);

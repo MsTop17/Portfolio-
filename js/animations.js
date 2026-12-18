@@ -239,6 +239,7 @@ window.PORTFOLIO_ANIMATIONS = (function () {
     let rot = 0;
     let target = 0;
     let dragging = false;
+    let didDrag = false;
     let hovering = false;
     let visible = true;
     let startX = 0;
@@ -287,6 +288,7 @@ window.PORTFOLIO_ANIMATIONS = (function () {
 
     stage.addEventListener("pointerdown", (e) => {
       dragging = true;
+      didDrag = false;
       startX = e.clientX;
       startTarget = target;
       stage.classList.add("is-dragging");
@@ -295,7 +297,13 @@ window.PORTFOLIO_ANIMATIONS = (function () {
 
     stage.addEventListener("pointermove", (e) => {
       if (!dragging) return;
+      if (Math.abs(e.clientX - startX) > 6) didDrag = true;
       target = startTarget + (e.clientX - startX) * RING_CONFIG.DRAG;
+    });
+
+    stage.addEventListener("click", (e) => {
+      if (didDrag && e.detail > 0) e.preventDefault();
+      didDrag = false;
     });
 
     function endDrag() {
