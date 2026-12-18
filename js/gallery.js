@@ -11,6 +11,7 @@
   if (!data) return;
 
   let activeCategory = "All";
+  let lightboxReturnFocus = null;
 
   /* Extract serial number from filenames like g1.jpg, g2.png, gallery-03.jpg */
   function extractSerial(src) {
@@ -165,23 +166,61 @@
     });
   }
 
-  /**
-   * ==========================================================================
-   * FUTURE LIGHTBOX / POPUP HOOK
-   * ==========================================================================
-   * Each tile button passes its 0-based `index` into the sorted gallery list.
-   * Replace or extend this function later to open an enlarged photo popup.
-   */
-  function onTileClick(index, items) {
+  function openLightbox(index, items) {
     const selectedItem = items[index];
-    if (!selectedItem) return;
-    // Hook ready for future lightbox modal: selectedItem.src, selectedItem.alt
+    const lightbox = document.getElementById("gallery-lightbox");
+    const image = document.getElementById("gallery-lightbox-image");
+    const closeButton = lightbox && lightbox.querySelector(".gallery-lightbox-close");
+    if (!selectedItem || !lightbox || !image || !closeButton) return;
+
+    const activeElement = document.activeElement;
+    lightboxReturnFocus = activeElement instanceof HTMLElement && activeElement !== document.body
+      ? activeElement
+      : document.querySelector(".masonry-tile");
+    image.src = selectedItem.src;
+    image.alt = selectedItem.alt;
+    lightbox.hidden = false;
+    closeButton.focus();
+  }
+
+  function closeLightbox() {
+    const lightbox = document.getElementById("gallery-lightbox");
+    if (!lightbox || lightbox.hidden) return;
+
+    lightbox.hidden = true;
+    if (lightboxReturnFocus && document.contains(lightboxReturnFocus)) {
+      lightboxReturnFocus.focus();
+    }
+    lightboxReturnFocus = null;
+  }
+
+  function initLightbox() {
+    const lightbox = document.getElementById("gallery-lightbox");
+    const closeButton = lightbox && lightbox.querySelector(".gallery-lightbox-close");
+    if (!lightbox || !closeButton) return;
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+    });
+
+    if (new URLSearchParams(window.location.search).get("open") === "first") {
+      openLightbox(0, getSortedItems());
+    }
+  }
+
+  function onTileClick(index, items) {
+    openLightbox(index, items);
   }
 
   let lastColCount = getColumnCount();
   document.addEventListener("DOMContentLoaded", () => {
     initChrome();
     renderMasonry();
+    initLightbox();
     window.addEventListener("resize", () => {
       const nextCols = getColumnCount();
       if (nextCols !== lastColCount) {

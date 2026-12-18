@@ -239,18 +239,14 @@
 }
 
 .four-sticky {
-  position: relative;
   max-width: calc(var(--u) * 1320);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  isolation: isolate;
 }
 
 .four-header {
-  position: relative;
-  z-index: 3;
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -281,32 +277,17 @@
   color: var(--color-black);
 }
 
-.four-gallery-preview {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(100%, calc(var(--u) * 920));
-  align-self: flex-end;
-  margin-top: calc(var(--u) * 60);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
-.four-gallery-preview img {
-  width: 100%;
-  height: auto;
-  opacity: 0.4;
-  filter: blur(2px);
-}
-
-.four-gallery-preview:hover img,
-.four-gallery-preview:focus-visible img {
-  filter: blur(1px);
-}
-
-.four-gallery-preview:focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 4px;
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .section-kicker {
@@ -388,7 +369,7 @@
 
 .split-panel {
   background: rgba(10, 10, 10, 0.88);
-  border: 1px solid var(--color-border-dark);
+  border: 0;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -409,7 +390,6 @@
 }
 
 .framed-card {
-  border: 1px solid var(--color-border-dark);
   background: var(--color-charcoal);
   padding: 8px;
   max-width: 240px;
@@ -485,7 +465,6 @@
   max-height: 90vh;
   overflow-y: auto;
   background: var(--color-black);
-  border: 1px solid var(--color-border-dark);
   padding: 40px;
   color: var(--color-white);
   transform-style: preserve-3d;
@@ -546,7 +525,6 @@
 }
 
 .section-view-photo {
-  border: 1px solid var(--color-border-dark);
   background: var(--color-charcoal);
   padding: 10px;
 }

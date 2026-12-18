@@ -173,55 +173,26 @@
     });
   }
 
-  function initGalleryArrow() {
-    const svg = document.querySelector(".four-gallery-route");
-    const guide = svg && svg.querySelector(".four-gallery-route-guide");
-    const thread = svg && svg.querySelector(".four-gallery-route-thread");
-    if (!svg || !guide || !thread || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function initScrollReveals() {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
 
-    const duration = 3000;
-    let cycleStart = performance.now();
-    let pathLength = 0;
+    const targets = document.querySelectorAll(".split-panel");
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
 
-    function chooseRoute() {
-      const firstControlX = 30 + Math.random() * 120;
-      const secondControlX = 850 + Math.random() * 120;
-      const firstControlY = 450 + Math.random() * 50;
-      const secondControlY = 450 + Math.random() * 50;
-      const route = `M 24 18 C ${firstControlX} ${firstControlY} ${secondControlX} ${secondControlY} 976 18`;
-
-      guide.setAttribute("d", route);
-      thread.setAttribute("d", "M 24 18");
-      pathLength = guide.getTotalLength();
-    }
-
-    function animate(now) {
-      if (document.hidden) {
-        cycleStart = now;
-        requestAnimationFrame(animate);
-        return;
-      }
-
-      if (now - cycleStart >= duration) {
-        cycleStart = now;
-        chooseRoute();
-      }
-
-      const progress = Math.min((now - cycleStart) / duration, 1);
-      const distance = pathLength * progress;
-
-      let trail = "M 24 18";
-      const segments = Math.max(1, Math.ceil(progress * 48));
-      for (let i = 1; i <= segments; i++) {
-        const trailPoint = guide.getPointAtLength(distance * (i / segments));
-        trail += ` L ${trailPoint.x} ${trailPoint.y}`;
-      }
-      thread.setAttribute("d", trail);
-      requestAnimationFrame(animate);
-    }
-
-    chooseRoute();
-    requestAnimationFrame(animate);
+    targets.forEach((target, index) => {
+      target.classList.add("scroll-reveal");
+      target.style.setProperty("--reveal-delay", `${(index % 4) * 90}ms`);
+      observer.observe(target);
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -230,7 +201,7 @@
     populateFourImages();
     populateSplit();
     initMobileMenu();
-    initGalleryArrow();
+    initScrollReveals();
 
     if (window.PORTFOLIO_OVERLAYS) {
       window.PORTFOLIO_OVERLAYS.init();
