@@ -59,7 +59,7 @@
   --color-graphite: #000000;
   --color-grey-mid: #000000;
   --color-grey-light: #ffffff;
-  --color-border-dark: #ffffff;
+  --color-border-dark: transparent;
   --color-border-light: #000000;
   --color-surface-light: #ffffff;
   --color-white: #ffffff;

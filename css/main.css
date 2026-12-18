@@ -262,7 +262,7 @@
   justify-content: center;
   min-height: calc(var(--u) * 34);
   padding: 0 calc(var(--u) * 14);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 0;
   color: var(--color-white);
   font-family: var(--font-display);
   font-size: max(11px, calc(var(--u) * 12));
@@ -279,15 +279,20 @@
 
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: perspective(900px) translateY(36px) rotateX(6deg) scale(0.96);
   transition:
-    opacity 0.7s ease var(--reveal-delay, 0ms),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    opacity 0.75s ease var(--reveal-delay, 0ms),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+}
+
+.scroll-reveal.is-visible:hover {
+  transform: translateY(-6px) scale(1.015);
+  transition-delay: 0ms;
 }
 
 .section-kicker {
@@ -375,6 +380,12 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+
+.split-panel:hover {
+  transform: translateY(-6px) scale(1.015);
 }
 
 .split-book-layout {
@@ -400,6 +411,11 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   filter: none;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-panel:hover .framed-card img {
+  transform: scale(1.04);
 }
 
 .split-title {
